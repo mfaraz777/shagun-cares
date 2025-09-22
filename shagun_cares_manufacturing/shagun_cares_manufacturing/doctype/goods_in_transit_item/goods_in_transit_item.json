@@ -1,0 +1,64 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-07-16 16:26:55.621849",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "item",
+  "uom",
+  "quantity_ordered",
+  "quantity_dispatched"
+ ],
+ "fields": [
+  {
+   "fieldname": "item",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Item",
+   "options": "Item",
+   "read_only": 1
+  },
+  {
+   "fieldname": "uom",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "UOM",
+   "options": "UOM",
+   "read_only": 1
+  },
+  {
+   "description": "From supplier invoice submitted by supplier on portal",
+   "fieldname": "quantity_dispatched",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Quantity Dispatched",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "description": "From purchase order",
+   "fieldname": "quantity_ordered",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Quantity Ordered",
+   "precision": "2",
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2025-09-03 10:28:08.781307",
+ "modified_by": "Administrator",
+ "module": "Shagun Cares Manufacturing",
+ "name": "Goods in Transit Item",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

@@ -1,0 +1,364 @@
+{% extends "templates/web.html" %}
+{% from "erpnext/templates/includes/macros.html" import product_image %}
+
+{% block breadcrumbs %}
+{% include "templates/includes/breadcrumbs.html" %}
+{% endblock %}
+
+{% block title %}
+{{ doc.name }}
+{% endblock %}
+
+{% block header %}
+<h3 class="m-0">{{ doc.name }}</h3>
+{% endblock %}
+
+<style>
+.col-0-5 {
+	flex: 0 0 4.1666%;
+	max-width: 4.1666%;
+}
+.col-1-5 {
+	flex: 0 0 12.5%;
+	max-width: 12.5%;
+}
+</style>
+
+{% block header_actions %}
+<div class="row">
+	<div class="dropdown">
+		<button class="btn btn-sm btn-secondary dropdown-toggle" data-toggle="dropdown" aria-expanded="false">
+			<span class="font-md">{{ _('Actions') }}</span>
+			<b class="caret"></b>
+		</button>
+		<ul class="dropdown-menu dropdown-menu-right" role="menu">
+			{% if doc.doctype == 'Purchase Order' and show_make_pi_button %}
+			<a class="dropdown-item"
+				href="/api/method/erpnext.buying.doctype.purchase_order.purchase_order.make_purchase_invoice_from_portal?purchase_order_name={{ doc.name }}"
+				data-action="make_purchase_invoice">{{ _("Make Purchase Invoice") }}
+			</a>
+			{% endif %}
+			<a class="dropdown-item"
+				href='/printview?doctype={{ doc.doctype}}&name={{ doc.name }}&format={{ print_format }}' target="_blank"
+				rel="noopener noreferrer">
+				{{ _("Print") }}
+			</a>
+		</ul>
+	</div>
+	{% if show_pay_button %}
+	<div class="form-column col-sm-6">
+		<div class="page-header-actions-block" data-html-block="header-actions">
+			<p>
+				<a href="/api/method/erpnext.accounts.doctype.payment_request.payment_request.make_payment_request?dn={{ doc.name }}&dt={{ doc.doctype }}&submit_doc=1&order_type=Shopping Cart"
+					class="btn btn-primary btn-sm" id="pay-for-order">
+					{{ _("Pay", null, "Amount") }} {{ pay_amount }}
+				</a>
+			</p>
+		</div>
+	</div>
+	{% endif %}
+</div>
+{% endblock %}
+
+{% block page_content %}
+<div>
+	<div class="row transaction-subheading  mt-1">
+		<div class="col-6 text-muted small mt-1">
+			{{ frappe.utils.format_date(doc.transaction_date, 'medium') }}
+			{% if doc.valid_till %}
+			<p>
+				{{ _("Valid Till") }}: {{ frappe.utils.format_date(doc.valid_till, 'medium') }}
+			</p>
+			{% endif %}
+		</div>
+	</div>
+	<div class="row indicator-container mt-2">
+		<div class="col-10">
+			<span class="indicator-pill {{ doc.indicator_color or (" blue" if doc.docstatus==1 else "darkgrey" ) }}">
+				{% if doc.doctype == "Quotation" and not doc.docstatus %}
+				{{ _("Pending") }}
+				{% else %}
+				{{ _(doc.get('indicator_title')) or _(doc.status) or _("Submitted") }}
+				{% endif %}
+			</span>
+		</div>
+		<div class="text-right col-2">
+			{%- set party_name = doc.supplier_name if doc.doctype in ['Supplier Quotation', 'Purchase Invoice',
+			'Purchase Order'] else doc.customer_name %}
+			<b>{{ party_name }}</b>
+
+			{% if doc.contact_display and doc.contact_display != party_name %}
+			<br>
+			{{ doc.contact_display }}
+			{% endif %}
+		</div>
+	</div>
+
+	{% if doc._header %}
+	{{ doc._header }}
+	{% endif %}
+
+	<div class="order-container mt-4">
+		<!-- items -->
+		<div class="w-100">
+			<div class="order-items order-item-header mb-1 row text-muted">
+				<span class="col-0-5 text-center">
+					{{ _("Select") }}
+				</span>
+				<span class="col-3 text-center">
+					{{ _("Item") }}
+				</span>
+				<span class="d-s-n col-1 text-center">
+					{{ _("Ordered Qty") }}
+				</span>
+				<span class="d-s-n col-2 text-center">
+					{{ _("Dispatch Qty") }}
+				</span>
+				<span class="col-1-5 text-center">
+					{{ _("Exp. Delivery Date") }}
+				</span>
+				<span class="col-1 text-center">
+					{{ _("Rate") }}
+				</span>
+				<span class="col-1 text-center">
+					{{ _("Amount") }}
+				</span>
+				<span class="col-1 text-center">
+					{{ _("Test Report") }}
+				</span>
+				<span class="d-s-n col-1 text-center">
+					{{ _("Status") }}
+				</span>
+			</div>
+
+			{% for d in doc.items %}
+
+			<div class="order-items row align-items-center" data-row-name="{{ d.name }}">
+				<span class="col-0-5 text-center">
+					<input type="checkbox" name="selected_items" value="{{ d.name }}" data-row-name="{{ d.name }}" {% if
+						d.custom_dispatch_status !="Pending" %}disabled{% endif %}>
+				</span>
+				<span class="order-item-name col-3 text-center">
+					{{ item_name_and_description(d) }}
+				</span>
+				<span class="d-s-n col-1 text-center">
+					{{ d.get_formatted("qty") }}
+				</span>
+				<span class="col-2 text-center">
+					<input type="number" step="0.01" min="0" 
+						class="form-control" 
+						name="dispatch_qty_{{ d.name }}" 
+						value="{{ d.get_formatted('qty') }}"
+						data-row-name="{{ d.name }}"
+						{% if d.custom_dispatch_status!="Pending" %}disabled{% endif %}>
+				</span>
+				<span class="order-date col-1-5 text-center">
+					{{ d.get_formatted("expected_delivery_date") or "-" }}
+				</span>
+				<span class="order-rate col-1 text-center">
+					{{ d.get_formatted("rate") }}
+				</span>
+				<span class="col-1 text-center">
+					{{ d.get_formatted("amount") }}
+				</span>
+				<span class="col-1">
+					<div class="d-flex flex-column align-items-center">
+						<input type="file" name="test_report_{{ d.name }}" data-row-name="{{ d.name }}"
+							accept=".pdf,.jpg,.jpeg,.doc,.docx" class="form-control-file" {% if d.custom_dispatch_status
+							!="Pending" %}disabled{% endif %}>
+					</div>
+				</span>
+
+				<span class="order-rate col-1 text-center dispatch-status" data-row-name="{{ d.name }}">
+					{{ d.get_formatted("custom_dispatch_status") or "-" }}
+				</span>
+			</div>
+
+			{% endfor %}
+
+		</div>
+	</div>
+
+
+
+	<!-- taxes -->
+	<div class="">
+		{% include "erpnext/templates/includes/order/order_taxes.html" %}
+	</div>
+</div>
+</div>
+
+{% if attachments %}
+<div class="order-item-table">
+	<div class="row order-items order-item-header text-muted">
+		<div class="col-sm-12 h6 text-uppercase">
+			{{ _("Attachments") }}
+		</div>
+	</div>
+	<div class="row order-items">
+		<div class="col-sm-12">
+			{% for attachment in attachments %}
+			<p class="small">
+				<a href="{{ attachment.file_url }}" target="blank"> {{ attachment.file_name }} </a>
+			</p>
+			{% endfor %}
+		</div>
+	</div>
+</div>
+{% endif %}
+
+
+{% if doc.doctype == 'Supplier Quotation' %}
+
+
+<!-- Display terms and conditions -->
+{% if doc.terms %}
+<div class="terms-and-condition text-muted small">
+	<hr>
+	<h5 class="fw-bold">Notes/Terms</h5>
+	<p>{{ doc.terms }}</p>
+</div>
+{% endif %}
+
+<!-- Display Expected Delivery Date -->
+{% if doc.custom_expected_delivery_date %}
+<div class="terms-and-condition text-muted small">
+	<hr>
+	<h5 class="fw-bold">Expected Delivery Date</h5>
+	<p>{{ doc.custom_expected_delivery_date }}</p>
+</div>
+{% endif %}
+
+{% if doc.custom_supporting_document %}
+<div class="terms-and-condition text-muted small">
+	<hr>
+	<h5 class="fw-bold">Supporting Document</h5>
+	<p>
+		<a href="{{ doc.custom_supporting_document }}" target="_blank"
+			style="color: #007bff; text-decoration: underline;">
+			{{ doc.custom_supporting_document.split('/')[-1] }}
+		</a>
+	</p>
+</div>
+{% endif %}
+
+<hr>
+
+{% endif %}
+
+{% if doc.doctype == 'Purchase Order' %}
+
+<div class="notes-section mt-4">
+
+	<!-- Invoice Number -->
+	<div class="form-group mt-3">
+	<label for="invoiceNumber"><strong>{{ _("Invoice Number") }}</strong></label>
+	<input type="number" id="invoiceNumber" name="invoiceNumber" class="form-control"
+		placeholder="{{ _('Enter invoice number') }}" min="1"
+		style="padding: 10px; font-size: 14px;">
+	</div>
+
+	<!-- Invoice Date -->
+	<div class="form-group mt-3">
+		<label for="invoiceDate"><strong>{{ _("Invoice Date") }}</strong></label>
+		<input type="date" id="invoiceDate" name="invoiceDate" class="form-control"
+			style="padding: 10px; font-size: 14px;">
+	</div>
+
+	<!-- Supplier Invoice -->
+	<div class="form-group mt-3">
+		<label for="custom_supplier_invoice"><strong>{{ _("Supplier Invoice") }}</strong></label>
+		<input type="file" id="custom_supplier_invoice" name="custom_supplier_invoice" class="form-control file-input"
+			data-field="custom_supplier_invoice" accept=".pdf,.jpg,.jpeg,.doc,.docx,.png"
+			style="padding-top: 10px; padding-bottom: 10px; height: 48px; font-size: 14px;">
+		<div id="preview_custom_supplier_invoice" class="text-muted small mt-1"></div>
+	</div>
+
+	<!-- Any Other Supporting Document -->
+	<div class="form-group mt-3">
+		<label for="custom_any_other_supporing_document"><strong>{{ _("Any other Supporting Document")
+				}}</strong></label>
+		<input type="file" id="custom_any_other_supporing_document" name="custom_any_other_supporing_document"
+			class="form-control file-input" data-field="custom_any_other_supporing_document"
+			accept=".pdf,.jpg,.jpeg,.doc,.docx,.png"
+			style="padding-top: 10px; padding-bottom: 10px; height: 48px; font-size: 14px;">
+		<div id="preview_custom_any_other_supporing_document" class="text-muted small mt-1"></div>
+	</div>
+
+	<!-- Courier Service -->
+	<div class="form-group mt-3">
+		<label for="courierService"><strong>{{ _("Courier Service") }}</strong></label>
+		<input type="text" id="courierService" name="courierService" class="form-control"
+			placeholder="{{ _('Enter courier service name') }}" style="padding: 10px; font-size: 14px;">
+	</div>
+
+	<!-- Tracking ID -->
+	<div class="form-group mt-3">
+		<label for="trackingId"><strong>{{ _("Tracking ID") }}</strong></label>
+		<input type="text" id="trackingId" name="trackingId" class="form-control"
+			placeholder="{{ _('Enter tracking ID') }}" style="padding: 10px; font-size: 14px;">
+	</div>
+
+	<!-- Notes Label and Input -->
+	<div class="form-group">
+		<label for="notesField"><strong>{{ _("Notes") }}</strong></label>
+		<textarea id="notesField" class="form-control" rows="4"
+			placeholder="{{ _('Enter your notes here...') }}"></textarea>
+	</div>
+
+	<!-- Dispatch Button -->
+	<div class="form-group mt-2">
+		<button type="button" id="dispatchBtn" class="btn btn-primary" style="padding: 7px 14px; font-size: 1rem;"
+			onclick="dispatchOrder()">
+			{{ _('Dispatch') }}
+		</button>
+		<div id="dispatchStatusText" style="color: {% if doc.custom_dispatch_date %}#006400{% else %}#6c757d{% endif %};
+		   font-weight: bold;
+		   font-size: 1.2rem;
+		   margin-top: 10px;">
+			{% if doc.custom_dispatch_date %}
+			<p style="color: green; font-weight: bold;">
+				Dispatched on {{ doc.custom_dispatch_date.strftime('%Y-%m-%d') }}
+			</p>
+			{% endif %}
+		</div>
+	</div>
+
+	<script>
+		window.purchaseOrderDoc = {
+			name: "{{ doc.name }}",
+			doctype: "{{ doc.doctype }}"
+		};
+	</script>
+	<script src="/assets/shagun_cares_manufacturing/js/order.js"></script>
+
+</div>
+
+{% endif %}
+
+{% endblock %}
+
+{% macro item_name_and_description(d) %}
+<div class="row item_name_and_description">
+	<div class="col-xs-4 col-sm-2 order-image-col">
+		<div class="order-image h-100">
+			{% if d.thumbnail or d.image %}
+			{{ product_image(d.thumbnail or d.image, no_border=True) }}
+			{% else %}
+			<div class="no-image-cart-item" style="min-height: 100px;">
+				{{ frappe.utils.get_abbr(d.item_name) or "NA" }}
+			</div>
+			{% endif %}
+		</div>
+	</div>
+	<div class="col-xs-8 col-sm-10">
+		{{ d.item_code }}
+		<div class="text-muted small item-description">
+			{{ html2text(d.description or "") | truncate(140) }}
+		</div>
+		<span class="text-muted mt-2 d-l-n order-qty">
+			{{ _("Qty ") }}({{ d.get_formatted("qty") }})
+		</span>
+	</div>
+</div>
+{% endmacro %}

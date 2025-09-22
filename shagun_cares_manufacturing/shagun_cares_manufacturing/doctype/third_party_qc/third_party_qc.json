@@ -1,0 +1,135 @@
+{
+ "actions": [],
+ "autoname": "autoincrement",
+ "creation": "2025-07-17 13:58:28.673060",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "testing_laboratory",
+  "column_break_sgrb",
+  "status",
+  "section_break_hrry",
+  "purchase_receipt",
+  "section_break_xupv",
+  "source_warehouse",
+  "target_warehouse",
+  "retain_warehouse",
+  "section_break_inos",
+  "items",
+  "section_break_oekd",
+  "date_of_issue",
+  "expected_due_date"
+ ],
+ "fields": [
+  {
+   "fieldname": "column_break_sgrb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "purchase_receipt",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Purchase Receipt",
+   "options": "Purchase Receipt"
+  },
+  {
+   "fieldname": "section_break_inos",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "items",
+   "fieldtype": "Table",
+   "label": "Items",
+   "options": "Third Party QC Item"
+  },
+  {
+   "fieldname": "section_break_oekd",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "section_break_xupv",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "source_warehouse",
+   "fieldtype": "Link",
+   "label": "QC Warehouse",
+   "options": "Warehouse"
+  },
+  {
+   "fieldname": "target_warehouse",
+   "fieldtype": "Link",
+   "label": "Third Party Warehouse",
+   "options": "Warehouse"
+  },
+  {
+   "fieldname": "date_of_issue",
+   "fieldtype": "Date",
+   "label": "Date of Issue for testing",
+   "read_only": 1
+  },
+  {
+   "fieldname": "expected_due_date",
+   "fieldtype": "Date",
+   "label": "Date of receipt of Report",
+   "read_only": 1
+  },
+  {
+   "fieldname": "testing_laboratory",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Testing Laboratory",
+   "options": "Supplier"
+  },
+  {
+   "fieldname": "section_break_hrry",
+   "fieldtype": "Section Break"
+  },
+  {
+   "default": "To Be Sent For Testing",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "To Be Sent For Testing\nSent For Testing\nCompleted",
+   "read_only": 1
+  },
+  {
+   "fieldname": "retain_warehouse",
+   "fieldtype": "Link",
+   "label": "Retain Warehouse",
+   "options": "Warehouse"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-08-01 19:29:59.287604",
+ "modified_by": "Administrator",
+ "module": "Shagun Cares Manufacturing",
+ "name": "Third Party QC",
+ "naming_rule": "Autoincrement",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

@@ -1,0 +1,128 @@
+{
+ "actions": [],
+ "autoname": "autoincrement",
+ "creation": "2025-07-17 14:13:04.589121",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "item_details_section",
+  "item",
+  "batch_no",
+  "quantity_received",
+  "unit_of_measure",
+  "issue_details_section",
+  "quantity_to_be_issued",
+  "receipt_details_section",
+  "certificate",
+  "certificate_number",
+  "status",
+  "remarks",
+  "qty_to_retain",
+  "remaining_qty"
+ ],
+ "fields": [
+  {
+   "fieldname": "item",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Item",
+   "options": "Item",
+   "read_only": 1
+  },
+  {
+   "fieldname": "batch_no",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Batch no.",
+   "options": "Batch",
+   "read_only": 1
+  },
+  {
+   "fieldname": "quantity_received",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Quantity Received",
+   "read_only": 1
+  },
+  {
+   "fieldname": "quantity_to_be_issued",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Quantity to be Issued for QC"
+  },
+  {
+   "fieldname": "unit_of_measure",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Unit of Measure",
+   "options": "UOM",
+   "read_only": 1
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  },
+  {
+   "default": "Pending",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Approved\nRejected\nPending"
+  },
+  {
+   "fieldname": "certificate_number",
+   "fieldtype": "Data",
+   "label": "Certificate Number"
+  },
+  {
+   "fieldname": "certificate",
+   "fieldtype": "Attach",
+   "label": "Certificate"
+  },
+  {
+   "fieldname": "item_details_section",
+   "fieldtype": "Section Break",
+   "label": "Item Details"
+  },
+  {
+   "fieldname": "issue_details_section",
+   "fieldtype": "Section Break",
+   "label": "Issue Details"
+  },
+  {
+   "fieldname": "receipt_details_section",
+   "fieldtype": "Section Break",
+   "label": "Receipt Details"
+  },
+  {
+   "description": "Out of the total qty that was sent for testing, how much to send to retain warehouse",
+   "fieldname": "qty_to_retain",
+   "fieldtype": "Float",
+   "label": "Qty to retain"
+  },
+  {
+   "description": "Qty that would be sent back in the manufacturing process.",
+   "fieldname": "remaining_qty",
+   "fieldtype": "Float",
+   "label": "Remaining Qty",
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2025-08-01 19:03:30.030147",
+ "modified_by": "Administrator",
+ "module": "Shagun Cares Manufacturing",
+ "name": "Third Party QC Item",
+ "naming_rule": "Autoincrement",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

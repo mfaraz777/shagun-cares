@@ -1,0 +1,72 @@
+[
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2025-06-11 18:03:25.806363",
+  "name": "Reject",
+  "workflow_action_name": "Reject"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2025-06-11 18:03:25.807082",
+  "name": "Review",
+  "workflow_action_name": "Review"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2025-07-04 18:01:28.519046",
+  "name": "Save",
+  "workflow_action_name": "Save"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2025-07-04 18:12:16.634399",
+  "name": "Submit Incoming Report",
+  "workflow_action_name": "Submit Incoming Report"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2025-07-04 18:12:30.881381",
+  "name": "Submit Supplier Report",
+  "workflow_action_name": "Submit Supplier Report"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2025-07-04 18:13:02.913737",
+  "name": "Submit Third Party Report",
+  "workflow_action_name": "Submit Third Party Report"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2025-07-14 16:40:42.963010",
+  "name": "Approve and Submit",
+  "workflow_action_name": "Approve and Submit"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2025-07-14 16:39:38.484125",
+  "name": "Request admin approval",
+  "workflow_action_name": "Request admin approval"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2025-06-11 18:03:25.805585",
+  "name": "Approve",
+  "workflow_action_name": "Approve"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2025-06-24 18:05:10.922365",
+  "name": "Submit",
+  "workflow_action_name": "Submit"
+ }
+]

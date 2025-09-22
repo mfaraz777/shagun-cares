@@ -1,0 +1,113 @@
+{
+ "actions": [],
+ "autoname": "autoincrement",
+ "creation": "2025-07-16 16:25:15.746296",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "goods_in_transit_item",
+  "purchase_order",
+  "dispatch_date",
+  "status",
+  "date_of_receipt",
+  "courier_service",
+  "tracking_id",
+  "invoice_number",
+  "invoice_date"
+ ],
+ "fields": [
+  {
+   "fieldname": "purchase_order",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Purchase Order",
+   "options": "Purchase Order"
+  },
+  {
+   "fieldname": "dispatch_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Dispatch Date"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "In Transit\nDelivered"
+  },
+  {
+   "fieldname": "goods_in_transit_item",
+   "fieldtype": "Table",
+   "options": "Goods in Transit Item"
+  },
+  {
+   "fieldname": "date_of_receipt",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Date of receipt"
+  },
+  {
+   "fieldname": "courier_service",
+   "fieldtype": "Data",
+   "label": "Courier Service"
+  },
+  {
+   "fieldname": "tracking_id",
+   "fieldtype": "Data",
+   "label": "Tracking ID"
+  },
+  {
+   "description": "From supplier portal",
+   "fieldname": "invoice_number",
+   "fieldtype": "Int",
+   "label": "Invoice Number",
+   "non_negative": 1
+  },
+  {
+   "description": "From supplier portal",
+   "fieldname": "invoice_date",
+   "fieldtype": "Date",
+   "label": "Invoice Date"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-09-03 11:32:30.614924",
+ "modified_by": "Administrator",
+ "module": "Shagun Cares Manufacturing",
+ "name": "Goods in Transit",
+ "naming_rule": "Autoincrement",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Supplier Extended",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
