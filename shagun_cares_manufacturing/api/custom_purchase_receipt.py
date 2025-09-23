@@ -125,7 +125,7 @@ def custom_make_stock_entry(source_name, target_doc=None):
                 if stock_entry_item.item_code == item.item_code:
                     stock_entry_item.use_serial_batch_fields = 1
                     stock_entry_item.batch_no = batch_no
-            
+
         stock_entry.inspection_required = 1
         stock_entry.insert()
 
@@ -143,10 +143,10 @@ def validate(*args, **kwargs):
 def update_goods_in_transit_and_send_mail(doc, method):
 
     po_doc_name = doc.items[0].purchase_order
-    
+
     item_code_list = [item.item_code for item in doc.items]
 
-    #update goods in transit
+    # update goods in transit
     transit_doc_name_list = frappe.get_all(
         "Goods in Transit",
         {
@@ -215,7 +215,6 @@ def update_goods_in_transit_and_send_mail(doc, method):
             )
     except Exception:
         frappe.msgprint(f"Sending email to supplier failed. An error occured.")
-
 
 
 @frappe.whitelist()
@@ -296,3 +295,18 @@ def get_invoice_quantity(purchase_order, item_name):
         )
     else:
         return
+
+
+@frappe.whitelist()
+def get_invoice_details(purchase_order, item_code):
+    po_details_name = frappe.get_all(
+        "PO Dispatch Details", filters={"parent": purchase_order}
+    )
+    for po_detail_name in po_details_name:
+        po_detail_doc = frappe.get_doc("PO Dispatch Details", po_detail_name["name"])
+        if item_code in po_detail_doc.items:
+            result = {
+                "invoice_number": po_detail_doc.invoice_number,
+                "invoice_date": po_detail_doc.invoice_date,
+            }
+            return result

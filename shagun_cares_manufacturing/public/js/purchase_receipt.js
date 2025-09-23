@@ -24,6 +24,32 @@ frappe.ui.form.on("Purchase Receipt", {
 				}
 			}
 		});
+		if (
+			(!frm.doc.custom_supplier_invoice_number || !frm.doc.custom_supplier_invoice_date) &&
+			frm.doc.items &&
+			frm.doc.items.length > 0
+		) {
+			frappe.call({
+				method: "shagun_cares_manufacturing.api.custom_purchase_receipt.get_invoice_details",
+				args: {
+					purchase_order: frm.doc.items[0].purchase_order,
+					item_code: frm.doc.items[0].item_code,
+				},
+				callback: function (r) {
+					if (r.message) {
+						if (r.message.invoice_number && !frm.doc.custom_supplier_invoice_number) {
+							frm.set_value(
+								'custom_supplier_invoice_number',
+								r.message.invoice_number
+							);
+						}
+						if (r.message.invoice_date && !frm.doc.custom_supplier_invoice_date) {
+							frm.set_value('custom_supplier_invoice_date', r.message.invoice_date);
+						}
+					}
+				},
+			});
+		}
 	},
 	refresh: function (frm) {
 		if (frm.doc.docstatus === 1) {
